@@ -56,3 +56,57 @@ if (formRegistro) {
     errorElement.textContent = "¡Registro exitoso! Bienvenido a HuertoHogar.";
   });
 }
+// --- validacion del contacto
+const formContacto = document.getElementById("formularioContacto");
+
+if (formContacto) {
+  formContacto.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombreContacto").value.trim();
+    const correo = document.getElementById("correoContacto").value.trim();
+    const comentario = document.getElementById("comentarioContacto").value.trim();
+    const errorElement = document.getElementById("mensajeErrorContacto");
+
+    errorElement.textContent = "";
+    errorElement.style.color = "red";
+
+    // Validación del Nombre
+    if (nombre === "") {
+      errorElement.textContent = "Error: El nombre es obligatorio.";
+      return;
+    }
+    if (nombre.length > 100) {
+      errorElement.textContent = "Error: El nombre no puede superar los 100 caracteres.";
+      return;
+    }
+
+    // Validación del Correo
+    if (correo === "") {
+      errorElement.textContent = "Error: El correo es obligatorio.";
+      return;
+    }
+    if (correo.length > 100) {
+      errorElement.textContent = "Error: El correo no puede superar los 100 caracteres.";
+      return;
+    }
+    if (!correo.endsWith("@duoc.cl") && !correo.endsWith("@profesor.duoc.cl") && !correo.endsWith("@gmail.com")) {
+      errorElement.textContent = "Error: Solo se admiten correos @duoc.cl, @profesor.duoc.cl y @gmail.com.";
+      return;
+    }
+
+    //Validación del Comentario
+    if (comentario === "") {
+      errorElement.textContent = "Error: El comentario es obligatorio.";
+      return;
+    }
+    if (comentario.length > 500) {
+      errorElement.textContent = "Error: El comentario no puede superar los 500 caracteres.";
+      return;
+    }
+
+    // funcionó!
+    errorElement.style.color = "green";
+    errorElement.textContent = "¡Mensaje enviado con éxito! Te contactaremos pronto.";
+  });
+}
