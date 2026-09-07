@@ -95,4 +95,19 @@ function guardarDescuentos(lista) {
   localStorage.setItem(CLAVE_DESCUENTOS, JSON.stringify(lista));
 }
 
+// -------- Productos (version editable para el panel admin) --------
+// Se parte con el mismo listado de js/data.js y desde ahi el admin puede editarlo.
+
+function obtenerProductosAdmin() {
+  const guardados = JSON.parse(localStorage.getItem(CLAVE_PRODUCTOS_ADMIN));
+  if (guardados) return guardados;
+
+  localStorage.setItem(CLAVE_PRODUCTOS_ADMIN, JSON.stringify(productos));
+  return productos;
+}
+
+function guardarProductosAdmin(lista) {
+  localStorage.setItem(CLAVE_PRODUCTOS_ADMIN, JSON.stringify(lista));
+}
+
 document.addEventListener("DOMContentLoaded", actualizarAreaUsuario);

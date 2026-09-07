@@ -284,3 +284,226 @@ if (formResena) {
     formResena.reset();
   });
 }
+
+// -------- Admin: formulario de producto (nuevo / editar) --------
+const formProducto = document.getElementById("formularioProducto");
+
+if (formProducto) {
+  const parametros = new URLSearchParams(window.location.search);
+  const codigoEdicion = parametros.get("codigo");
+
+  // Si viene un codigo en la url, es edicion: se precargan los datos
+  if (codigoEdicion) {
+    const productoExistente = obtenerProductosAdmin().find(p => p.codigo === codigoEdicion);
+    if (productoExistente) {
+      document.getElementById("tituloFormularioProducto").textContent = "Editar producto";
+      document.getElementById("codigoProducto").value = productoExistente.codigo;
+      document.getElementById("codigoProducto").disabled = true;
+      document.getElementById("nombreProducto").value = productoExistente.nombre;
+      document.getElementById("categoriaProducto").value = productoExistente.categoria;
+      document.getElementById("precioProducto").value = productoExistente.precio;
+      document.getElementById("stockProducto").value = productoExistente.stock;
+      document.getElementById("unidadProducto").value = productoExistente.unidad;
+      document.getElementById("origenProducto").value = productoExistente.origen;
+      document.getElementById("descripcionProducto").value = productoExistente.descripcion;
+    }
+  }
+
+  formProducto.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const codigo = document.getElementById("codigoProducto").value.trim().toUpperCase();
+    const nombre = document.getElementById("nombreProducto").value.trim();
+    const categoria = document.getElementById("categoriaProducto").value;
+    const precio = document.getElementById("precioProducto").value;
+    const stock = document.getElementById("stockProducto").value;
+    const unidad = document.getElementById("unidadProducto").value.trim();
+    const origen = document.getElementById("origenProducto").value.trim();
+    const descripcion = document.getElementById("descripcionProducto").value.trim();
+    const errorElement = document.getElementById("mensajeErrorProducto");
+
+    errorElement.textContent = "";
+    errorElement.className = "fw-bold text-center text-danger";
+
+    if (codigo === "") {
+      errorElement.textContent = "Error: El código es obligatorio.";
+      return;
+    }
+    if (nombre === "") {
+      errorElement.textContent = "Error: El nombre es obligatorio.";
+      return;
+    }
+    if (categoria === "") {
+      errorElement.textContent = "Error: Debes seleccionar una categoría.";
+      return;
+    }
+    if (precio === "" || isNaN(precio) || Number(precio) <= 0) {
+      errorElement.textContent = "Error: El precio debe ser un número mayor a 0.";
+      return;
+    }
+    if (stock === "" || isNaN(stock) || Number(stock) < 0) {
+      errorElement.textContent = "Error: El stock debe ser un número igual o mayor a 0.";
+      return;
+    }
+    if (unidad === "") {
+      errorElement.textContent = "Error: Debes indicar la unidad de venta.";
+      return;
+    }
+
+    const listaProductos = obtenerProductosAdmin();
+
+    if (codigoEdicion) {
+      // actualizamos el producto existente
+      const indice = listaProductos.findIndex(p => p.codigo === codigoEdicion);
+      listaProductos[indice] = { ...listaProductos[indice], nombre, categoria, precio: Number(precio), stock: Number(stock), unidad, origen, descripcion };
+      guardarProductosAdmin(listaProductos);
+    } else {
+      // producto nuevo: el codigo no puede repetirse
+      if (listaProductos.some(p => p.codigo === codigo)) {
+        errorElement.textContent = "Error: Ya existe un producto con ese código.";
+        return;
+      }
+      listaProductos.push({ codigo, nombre, categoria, precio: Number(precio), stock: Number(stock), unidad, origen, descripcion, sostenible: "", receta: "" });
+      guardarProductosAdmin(listaProductos);
+    }
+
+    errorElement.className = "fw-bold text-center text-success";
+    errorElement.textContent = "¡Producto guardado con éxito! Redirigiendo...";
+    setTimeout(() => { window.location.href = "productos.html"; }, 1000);
+  });
+}
+
+// -------- Admin: formulario de usuario (nuevo / editar) --------
+const formUsuarioAdmin = document.getElementById("formularioUsuarioAdmin");
+
+if (formUsuarioAdmin) {
+  const parametrosUsuario = new URLSearchParams(window.location.search);
+  const correoEdicion = parametrosUsuario.get("correo");
+
+  if (correoEdicion) {
+    const usuarioExistente = obtenerUsuarios().find(u => u.correo === correoEdicion);
+    if (usuarioExistente) {
+      document.getElementById("tituloFormularioUsuario").textContent = "Editar usuario";
+      document.getElementById("nombreUsuarioAdmin").value = usuarioExistente.nombre;
+      document.getElementById("correoUsuarioAdmin").value = usuarioExistente.correo;
+      document.getElementById("correoUsuarioAdmin").disabled = true;
+      document.getElementById("telefonoUsuarioAdmin").value = usuarioExistente.telefono || "";
+      document.getElementById("rolUsuarioAdmin").value = usuarioExistente.rol || "Cliente";
+    }
+  }
+
+  formUsuarioAdmin.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombreUsuarioAdmin").value.trim();
+    const correo = document.getElementById("correoUsuarioAdmin").value.trim();
+    const telefono = document.getElementById("telefonoUsuarioAdmin").value.trim();
+    const contrasena = document.getElementById("contrasenaUsuarioAdmin").value;
+    const rol = document.getElementById("rolUsuarioAdmin").value;
+    const errorElement = document.getElementById("mensajeErrorUsuarioAdmin");
+
+    errorElement.textContent = "";
+    errorElement.className = "fw-bold text-center text-danger";
+
+    if (nombre === "") {
+      errorElement.textContent = "Error: El nombre es obligatorio.";
+      return;
+    }
+    if (correo === "") {
+      errorElement.textContent = "Error: El correo es obligatorio.";
+      return;
+    }
+    if (!correoTieneDominioValido(correo)) {
+      errorElement.textContent = "Error: Solo se admiten correos @duoc.cl, @profesor.duoc.cl y @gmail.com.";
+      return;
+    }
+    if (telefono !== "" && !/^[0-9]{8,9}$/.test(telefono)) {
+      errorElement.textContent = "Error: El teléfono debe tener entre 8 y 9 dígitos.";
+      return;
+    }
+
+    const listaUsuarios = obtenerUsuarios();
+
+    if (correoEdicion) {
+      const indice = listaUsuarios.findIndex(u => u.correo === correoEdicion);
+      // si dejan la contraseña en blanco al editar, se conserva la anterior
+      const contrasenaFinal = contrasena !== "" ? contrasena : listaUsuarios[indice].contrasena;
+      if (contrasenaFinal.length < 4 || contrasenaFinal.length > 10) {
+        errorElement.textContent = "Error: La contraseña debe tener entre 4 y 10 caracteres.";
+        return;
+      }
+      listaUsuarios[indice] = { ...listaUsuarios[indice], nombre, telefono, rol, contrasena: contrasenaFinal };
+      guardarUsuarios(listaUsuarios);
+    } else {
+      if (contrasena === "" || contrasena.length < 4 || contrasena.length > 10) {
+        errorElement.textContent = "Error: La contraseña debe tener entre 4 y 10 caracteres.";
+        return;
+      }
+      if (listaUsuarios.some(u => u.correo === correo)) {
+        errorElement.textContent = "Error: Ya existe un usuario con ese correo.";
+        return;
+      }
+      listaUsuarios.push({ nombre, correo, telefono, contrasena, direccion: "", rol });
+      guardarUsuarios(listaUsuarios);
+    }
+
+    errorElement.className = "fw-bold text-center text-success";
+    errorElement.textContent = "¡Usuario guardado con éxito! Redirigiendo...";
+    setTimeout(() => { window.location.href = "usuarios.html"; }, 1000);
+  });
+}
+
+// -------- Admin: formulario de descuentos --------
+const formDescuento = document.getElementById("formularioDescuento");
+
+if (formDescuento) {
+  formDescuento.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const codigo = document.getElementById("codigoDescuento").value.trim().toUpperCase();
+    const porcentaje = document.getElementById("porcentajeDescuento").value;
+    const categoria = document.getElementById("categoriaDescuento").value;
+    const fechaInicio = document.getElementById("fechaInicioDescuento").value;
+    const fechaFin = document.getElementById("fechaFinDescuento").value;
+    const errorElement = document.getElementById("mensajeErrorDescuento");
+
+    errorElement.textContent = "";
+    errorElement.className = "fw-bold text-center text-danger";
+
+    if (codigo === "") {
+      errorElement.textContent = "Error: El código del descuento es obligatorio.";
+      return;
+    }
+
+    const listaDescuentos = obtenerDescuentos();
+    if (listaDescuentos.some(d => d.codigo === codigo)) {
+      errorElement.textContent = "Error: Ya existe un descuento con ese código.";
+      return;
+    }
+
+    if (porcentaje === "" || isNaN(porcentaje) || Number(porcentaje) < 1 || Number(porcentaje) > 99) {
+      errorElement.textContent = "Error: El porcentaje debe ser un número entre 1 y 99.";
+      return;
+    }
+    if (categoria === "") {
+      errorElement.textContent = "Error: Debes seleccionar una categoría.";
+      return;
+    }
+    if (fechaInicio === "" || fechaFin === "") {
+      errorElement.textContent = "Error: Debes indicar la fecha de inicio y de término.";
+      return;
+    }
+    if (fechaFin < fechaInicio) {
+      errorElement.textContent = "Error: La fecha de término no puede ser antes que la de inicio.";
+      return;
+    }
+
+    listaDescuentos.push({ codigo, porcentaje: Number(porcentaje), categoria, fechaInicio, fechaFin });
+    guardarDescuentos(listaDescuentos);
+    pintarTablaDescuentos();
+
+    errorElement.className = "fw-bold text-center text-success";
+    errorElement.textContent = "¡Descuento agregado con éxito!";
+    formDescuento.reset();
+  });
+}
