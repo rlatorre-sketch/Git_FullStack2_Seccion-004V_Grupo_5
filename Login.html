@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - HuertoHogar</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <!-- Navegación Principal -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">HuertoHogar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blogs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="carrito.html" class="btn btn-outline-light position-relative">
+                        🛒 Carrito <span id="cartCount" class="badge bg-danger rounded-pill">0</span>
+                    </a>
+                    <a href="registro.html" class="btn btn-warning">Registrar usuario</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                
+                <!-- Identificador de Marca -->
+                <div class="text-center mb-4">
+                    <img src="img/logo.png" alt="Logo HuertoHogar" class="mb-2" style="max-height: 80px;" onerror="this.src='https://via.placeholder.com/80?text=Logo'">
+                    <h2 class="h4 text-uppercase fw-bold text-secondary">HuertoHogar</h2>
+                </div>
+
+                <!-- Tarjeta de Login -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h1 class="h5 mb-0">Inicio de Sesión</h1>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="formularioLogin" novalidate>
+                            
+                            <!-- Campo Correo -->
+                            <div class="mb-3">
+                                <label for="correo" class="form-label fw-semibold">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="correo" placeholder="ejemplo@duoc.cl" maxlength="100">
+                            </div>
+
+                            <!-- Campo Contraseña -->
+                            <div class="mb-4">
+                                <label for="contrasena" class="form-label fw-semibold">Contraseña</label>
+                                <input type="password" class="form-control" id="contrasena" placeholder="••••••••">
+                            </div>
+
+                            <!-- Contenedor para Mensajes de Error y Éxito -->
+                            <p id="mensajeError" class="fw-semibold text-center small mb-3"></p>
+
+                            <!-- Botón de Envío -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg fs-6">Iniciar sesión</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center py-3 bg-white border-0">
+                        <small class="text-muted">¿No tienes cuenta? <a href="registro.html" class="text-decoration-none">Regístrate aquí</a></small> 
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <p class="mb-0 small">&copy; 2026 HuertoHogar. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts de Bootstrap y Lógica Externa -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Estilos generales HuertoHogar */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #020303; /* Blanquito suave */
+  color: #333333; /* El gris oscuro para leer  */
+  margin: 10px;
+  padding: 10px;
+}
+
+/* Encabvezados estilo huerto*/
+h1, h2, h3 {
+  color: #8B4513; /* El cafe  */
+  text-align: center;
+  border-bottom: 2px solid #2E8B57;
+  padding-bottom: 5px;
+}
+
+/* Contenedor principal cuadrado */
+main {
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 0 auto;
+  width: 80%; /* funciona en celu igual me parece */
+}
+
+/* Formularios regitro y login */
+/* Formulario de registro y login alineado con el manual de marca! */
+form {
+  background-color: #FFFFFF; /* Fondo blanco limpio para garantizar contraste! */
+  padding: 25px;
+  border: 1px solid #CCCCCC; /* Borde sutil neutro! */
+  border-top: 5px solid #8B4513; /* Acento superior con el marrón de la marca! */
+  margin-top: 20px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Elevación ligera para destacar la caja! */
+}
+
+/* Bloque promocional o destacado dentro del formulario usando amarillo mostaza! */
+.form-destacado-mostaza {
+  background-color: #FFD700; /* Uso correcto del mostaza para anuncios o promociones! */
+  color: #333333;
+  padding: 10px 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  border-radius: 2px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+input {
+  width: 95%;
+  padding: 5px;
+  margin-top: 5px;
+  border: 1px solid #666666;
+}
+
+/* Botones de acción principal ---- ESTO es imPORTANTISIMO */
+button {
+  background-color: #2E8B57; /* el color verde que pedia la pauta */
+  color: white;
+  font-size: 16px;
+  padding: 10px 20px;
+  margin-top: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1e5c3a;
+}
