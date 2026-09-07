@@ -196,3 +196,91 @@ if (formContacto) {
     formContacto.reset();
   });
 }
+
+// -------- Reseñas (vista publica) --------
+
+function pintarEstrellas(calificacion) {
+  return "★".repeat(calificacion) + "☆".repeat(5 - calificacion);
+}
+
+function pintarResenas() {
+  const contenedor = document.getElementById("listaResenas");
+  if (!contenedor) return;
+
+  const aprobadas = obtenerResenas().filter(r => r.estado === "aprobada");
+
+  if (aprobadas.length === 0) {
+    contenedor.innerHTML = '<p class="text-muted">Todavía no hay reseñas aprobadas.</p>';
+    return;
+  }
+
+  contenedor.innerHTML = aprobadas.map(r => `
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title mb-1">${r.producto}</h5>
+        <p class="estrellas mb-1">${pintarEstrellas(r.calificacion)}</p>
+        <p class="card-text">${r.comentario}</p>
+        <p class="card-text text-muted small mb-0">- ${r.nombre}</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function llenarSelectProductosResena() {
+  const select = document.getElementById("productoResena");
+  if (!select) return;
+
+  productos.forEach(p => {
+    const opcion = document.createElement("option");
+    opcion.value = p.nombre;
+    opcion.textContent = p.nombre;
+    select.appendChild(opcion);
+  });
+}
+
+const formResena = document.getElementById("formularioResena");
+
+if (formResena) {
+  llenarSelectProductosResena();
+  pintarResenas();
+
+  formResena.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombreResena").value.trim();
+    const producto = document.getElementById("productoResena").value;
+    const calificacion = document.getElementById("calificacionResena").value;
+    const comentario = document.getElementById("comentarioResena").value.trim();
+    const errorElement = document.getElementById("mensajeErrorResena");
+
+    errorElement.textContent = "";
+    errorElement.className = "fw-bold text-center text-danger";
+
+    if (nombre === "") {
+      errorElement.textContent = "Error: Debes ingresar tu nombre.";
+      return;
+    }
+    if (producto === "") {
+      errorElement.textContent = "Error: Debes seleccionar un producto.";
+      return;
+    }
+    if (calificacion === "") {
+      errorElement.textContent = "Error: Debes seleccionar una calificación.";
+      return;
+    }
+    if (comentario === "") {
+      errorElement.textContent = "Error: El comentario es obligatorio.";
+      return;
+    }
+    if (comentario.length > 300) {
+      errorElement.textContent = "Error: El comentario no puede superar los 300 caracteres.";
+      return;
+    }
+
+    agregarResena({ nombre, producto, calificacion: Number(calificacion), comentario });
+
+    errorElement.className = "fw-bold text-center text-success";
+    errorElement.textContent = "¡Gracias por tu reseña! Sera publicada luego de ser revisada por un administrador.";
+    formResena.reset();
+  });
+}

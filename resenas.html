@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reseñas - HuertoHogar</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">HuertoHogar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link active" href="resenas.html">Reseñas</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul>
+      <ul class="navbar-nav" id="areaUsuario">
+        <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+        <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-5">
+  <h1 class="text-center mb-4">Reseñas de nuestros clientes</h1>
+
+  <div class="row">
+    <div class="col-md-7">
+      <h3>Lo que dicen nuestros clientes</h3>
+      <div id="listaResenas">
+        <!-- se llena con js/app.js -->
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="h5 mb-0">Deja tu reseña</h3>
+        </div>
+        <div class="card-body">
+          <form id="formularioResena" novalidate>
+
+            <div class="mb-3">
+              <label for="nombreResena" class="form-label">Tu nombre</label>
+              <input type="text" class="form-control" id="nombreResena" placeholder="Ej: María P.">
+            </div>
+
+            <div class="mb-3">
+              <label for="productoResena" class="form-label">Producto</label>
+              <select class="form-select" id="productoResena">
+                <option value="">-- Selecciona un producto --</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="calificacionResena" class="form-label">Calificación</label>
+              <select class="form-select" id="calificacionResena">
+                <option value="">-- Selecciona --</option>
+                <option value="5">5 - Excelente</option>
+                <option value="4">4 - Muy bueno</option>
+                <option value="3">3 - Bueno</option>
+                <option value="2">2 - Regular</option>
+                <option value="1">1 - Malo</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="comentarioResena" class="form-label">Comentario</label>
+              <textarea class="form-control" id="comentarioResena" rows="4" placeholder="Cuéntanos tu experiencia"></textarea>
+            </div>
+
+            <p id="mensajeErrorResena" class="fw-bold text-center"></p>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Publicar reseña</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+  <div class="container">
+    <p class="mb-1">&copy; 2026 HuertoHogar - Trabajo académico DSY1104</p>
+    <a href="admin/index.html">Panel administrador</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
