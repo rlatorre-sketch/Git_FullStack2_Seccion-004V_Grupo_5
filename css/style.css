@@ -1,61 +1,59 @@
-/* Estilos generales HuertoHogar */
+/* Estilos generales HuertoHogar - colores de la pauta del profe */
+:root {
+  --verde: #2E8B57;
+  --mostaza: #FFD700;
+  --marron: #8B4513;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #F7F7F7; /* Blanquito suave */
-  color: #333333; /* El gris oscuro para leer  */
-  margin: 10px;
-  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F7F7F7; /* blanco suave que pide la pauta */
+  color: #333333;
 }
 
-/* Encabvezados estilo huerto*/
 h1, h2, h3 {
-  color: #8B4513; /* El cafe  */
-  text-align: center;
-  border-bottom: 2px solid #2E8B57;
-  padding-bottom: 5px;
+  color: var(--marron);
 }
 
-/* Contenedor principal cuadrado */
-main {
-  background-color: white;
-  border: 1px solid #ccc;
-  padding: 20px;
-  margin: 0 auto;
-  width: 80%; /* funciona en celu igual me parece */
+a {
+  color: var(--verde);
 }
 
-/* Formularios regitro y login */
-form {
-  background-color: #FFD700; /* Color mostaza pal fondo del formulario */
-  padding: 15px;
-  border: 2px solid #8B4513;
-  margin-top: 20px;
+/* navbar con el verde de la marca en vez del bg-dark de bootstrap */
+.navbar {
+  background-color: var(--verde) !important;
 }
 
-label {
-  font-weight: bold;
-  display: block;
-  margin-top: 10px;
+/* mismo verde para los botones principales */
+.btn-primary {
+  background-color: var(--verde);
+  border-color: var(--verde);
 }
 
-input {
-  width: 95%;
-  padding: 5px;
-  margin-top: 5px;
-  border: 1px solid #666666;
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #24693f;
+  border-color: #24693f;
 }
 
-/* Botones de acción principal ---- ESTO es imPORTANTISIMO */
-button {
-  background-color: #2E8B57; /* el color verde que pedia la pauta */
-  color: white;
-  font-size: 16px;
-  padding: 10px 20px;
-  margin-top: 15px;
-  border: none;
-  cursor: pointer;
+/* franja mostaza para las ofertas / destacados */
+.badge-oferta {
+  background-color: var(--mostaza);
+  color: #333333;
 }
 
-button:hover {
-  background-color: #1e5c3a;
+/* que todas las imagenes de producto se vean del mismo alto */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+  background-color: #e9e9e9;
+}
+
+footer a {
+  color: #ffffff;
+}
+
+/* estrellas de reseñas */
+.estrellas {
+  color: var(--mostaza);
 }

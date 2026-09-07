@@ -1,31 +1,41 @@
-// atrapar el formulario
+// Nuestro cerebro unificado: aca van todas las validaciones de formularios del sitio.
+// Cada bloque revisa primero si el formulario existe en la pagina antes de escuchar el submit.
+
+const DOMINIOS_PERMITIDOS = ["@duoc.cl", "@profesor.duoc.cl", "@gmail.com"];
+
+function correoTieneDominioValido(correo) {
+  return DOMINIOS_PERMITIDOS.some(dominio => correo.endsWith(dominio));
+}
+
+// -------- Registro de usuario --------
 const formRegistro = document.getElementById("formularioRegistro");
 
-// Nos aseguramos de que el código solo corra si el formulario existe
 if (formRegistro) {
-  // Aca le pedi a la ia que me explicara y dijo que es escuchar el evento. Sigo sin entender, pero dijo que iba.
-  formRegistro.addEventListener("submit", function(e) {
-
-    // Evitamos que la página se recargue automáticamente[Sugerencia del profe de codigo corto y visible]
+  formRegistro.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    // Obtenemos los valores de los campos y les quitamos los bordes con trim [Sugerencia del profe de codigo corto y visible]
     const nombre = document.getElementById("nombreCompleto").value.trim();
     const correo = document.getElementById("correo").value.trim();
-    const contrasena = document.getElementById("contrasena").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+    const confirmarContrasena = document.getElementById("confirmarContrasena").value;
+    const telefono = document.getElementById("telefono").value.trim();
+    const direccion = document.getElementById("direccion").value.trim();
     const errorElement = document.getElementById("mensajeError");
 
-    // Limpiamos el mensaje de error cada vez que se intenta enviar
     errorElement.textContent = "";
-    errorElement.style.color = "red";
+    errorElement.className = "fw-bold text-center mb-3 text-danger";
 
-    //  Validación del Nombre
+    // Validación del nombre
     if (nombre === "") {
       errorElement.textContent = "Error: El nombre es obligatorio.";
-      return; // Detiene la ejecución si hay error[Sugerencia del profe de codigo corto y visible]
+      return;
+    }
+    if (nombre.length > 100) {
+      errorElement.textContent = "Error: El nombre no puede superar los 100 caracteres.";
+      return;
     }
 
-    //  Validación del Correo
+    // Validación del correo
     if (correo === "") {
       errorElement.textContent = "Error: El correo es obligatorio.";
       return;
@@ -34,14 +44,79 @@ if (formRegistro) {
       errorElement.textContent = "Error: El correo no puede superar los 100 caracteres.";
       return;
     }
-
-    // Verificacion del correo. Por los dominios que pedia.
-    if (!correo.endsWith("@duoc.cl") && !correo.endsWith("@profesor.duoc.cl") && !correo.endsWith("@gmail.com")) {
+    if (!correoTieneDominioValido(correo)) {
       errorElement.textContent = "Error: Solo se admiten correos @duoc.cl, @profesor.duoc.cl y @gmail.com.";
       return;
     }
 
-    // Validación de la Contraseñ
+    // Evitar correos duplicados
+    const usuarios = obtenerUsuarios();
+    if (usuarios.some(u => u.correo === correo)) {
+      errorElement.textContent = "Error: Ese correo ya está registrado.";
+      return;
+    }
+
+    // Validación de la contraseña
+    if (contrasena === "") {
+      errorElement.textContent = "Error: La contraseña es obligatoria.";
+      return;
+    }
+    if (contrasena.length < 4 || contrasena.length > 10) {
+      errorElement.textContent = "Error: La contraseña debe tener entre 4 y 10 caracteres.";
+      return;
+    }
+    if (contrasena !== confirmarContrasena) {
+      errorElement.textContent = "Error: Las contraseñas no coinciden.";
+      return;
+    }
+
+    // Validación del teléfono (opcional, pero si lo escriben debe ser válido)
+    if (telefono !== "" && !/^[0-9]{8,9}$/.test(telefono)) {
+      errorElement.textContent = "Error: El teléfono debe tener entre 8 y 9 dígitos.";
+      return;
+    }
+
+    // Validación de la dirección (obligatoria, para el envío de pedidos)
+    if (direccion === "") {
+      errorElement.textContent = "Error: La dirección es obligatoria.";
+      return;
+    }
+
+    // Guardamos el usuario nuevo
+    usuarios.push({ nombre, correo, contrasena, telefono, direccion, rol: "Cliente" });
+    guardarUsuarios(usuarios);
+
+    errorElement.className = "fw-bold text-center mb-3 text-success";
+    errorElement.textContent = "¡Registro exitoso! Ya puedes iniciar sesión.";
+    formRegistro.reset();
+  });
+}
+
+// -------- Login --------
+const formLogin = document.getElementById("formularioLogin");
+
+if (formLogin) {
+  formLogin.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const correo = document.getElementById("correoLogin").value.trim();
+    const contrasena = document.getElementById("contrasenaLogin").value;
+    const errorElement = document.getElementById("mensajeErrorLogin");
+
+    errorElement.textContent = "";
+    errorElement.className = "fw-bold text-center mb-3 text-danger";
+
+    // Validación del correo
+    if (correo === "") {
+      errorElement.textContent = "Error: El correo es obligatorio.";
+      return;
+    }
+    if (!correoTieneDominioValido(correo)) {
+      errorElement.textContent = "Error: Ingrese un dominio de correo permitido (@duoc.cl, @profesor.duoc.cl, @gmail.com).";
+      return;
+    }
+
+    // Validación de la contraseña
     if (contrasena === "") {
       errorElement.textContent = "Error: La contraseña es obligatoria.";
       return;
@@ -51,16 +126,27 @@ if (formRegistro) {
       return;
     }
 
-    // Si el código llega hasta aquí, significa que pasó todas las pruebas
-    errorElement.style.color = "green";
-    errorElement.textContent = "¡Registro exitoso! Bienvenido a HuertoHogar.";
+    // Revisamos si el usuario existe (esto es solo una simulación, no hay backend)
+    const usuarios = obtenerUsuarios();
+    const usuarioEncontrado = usuarios.find(u => u.correo === correo && u.contrasena === contrasena);
+
+    if (!usuarioEncontrado) {
+      errorElement.textContent = "Error: Correo o contraseña incorrectos.";
+      return;
+    }
+
+    iniciarSesion(usuarioEncontrado);
+    errorElement.className = "fw-bold text-center mb-3 text-success";
+    errorElement.textContent = "¡Bienvenido/a de nuevo! Redirigiendo...";
+    setTimeout(() => { window.location.href = "index.html"; }, 1000);
   });
 }
-// --- validacion del contacto
+
+// -------- Contacto --------
 const formContacto = document.getElementById("formularioContacto");
 
 if (formContacto) {
-  formContacto.addEventListener("submit", function(e) {
+  formContacto.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const nombre = document.getElementById("nombreContacto").value.trim();
@@ -71,7 +157,7 @@ if (formContacto) {
     errorElement.textContent = "";
     errorElement.style.color = "red";
 
-    // Validación del Nombre
+    // Validación del nombre
     if (nombre === "") {
       errorElement.textContent = "Error: El nombre es obligatorio.";
       return;
@@ -81,7 +167,7 @@ if (formContacto) {
       return;
     }
 
-    // Validación del Correo
+    // Validación del correo
     if (correo === "") {
       errorElement.textContent = "Error: El correo es obligatorio.";
       return;
@@ -90,12 +176,12 @@ if (formContacto) {
       errorElement.textContent = "Error: El correo no puede superar los 100 caracteres.";
       return;
     }
-    if (!correo.endsWith("@duoc.cl") && !correo.endsWith("@profesor.duoc.cl") && !correo.endsWith("@gmail.com")) {
+    if (!correoTieneDominioValido(correo)) {
       errorElement.textContent = "Error: Solo se admiten correos @duoc.cl, @profesor.duoc.cl y @gmail.com.";
       return;
     }
 
-    //Validación del Comentario
+    // Validación del comentario
     if (comentario === "") {
       errorElement.textContent = "Error: El comentario es obligatorio.";
       return;
@@ -105,8 +191,8 @@ if (formContacto) {
       return;
     }
 
-    // funcionó!
     errorElement.style.color = "green";
     errorElement.textContent = "¡Mensaje enviado con éxito! Te contactaremos pronto.";
+    formContacto.reset();
   });
 }
