@@ -40,7 +40,7 @@ const productos = [
   {
     codigo: "VR001",
     nombre: "Zanahorias Organicas",
-    categoria: "Verduras Organicas",
+    categoria: "Verduras Orgánicas",
     precio: 900,
     unidad: "kilo",
     stock: 100,
@@ -52,7 +52,7 @@ const productos = [
   {
     codigo: "VR002",
     nombre: "Espinacas Frescas",
-    categoria: "Verduras Organicas",
+    categoria: "Verduras Orgánicas",
     precio: 700,
     unidad: "bolsa de 500g",
     stock: 80,
@@ -64,7 +64,7 @@ const productos = [
   {
     codigo: "VR003",
     nombre: "Pimientos Tricolores",
-    categoria: "Verduras Organicas",
+    categoria: "Verduras Orgánicas",
     precio: 1500,
     unidad: "kilo",
     stock: 120,
@@ -76,7 +76,7 @@ const productos = [
   {
     codigo: "PO001",
     nombre: "Miel Organica",
-    categoria: "Productos Organicos",
+    categoria: "Productos Orgánicos",
     precio: 5000,
     unidad: "frasco de 500g",
     stock: 50,
@@ -88,7 +88,7 @@ const productos = [
   {
     codigo: "PO003",
     nombre: "Quinua Organica",
-    categoria: "Productos Organicos",
+    categoria: "Productos Orgánicos",
     precio: 3500,
     unidad: "bolsa de 1kg",
     stock: 60,
@@ -100,7 +100,7 @@ const productos = [
   {
     codigo: "PL001",
     nombre: "Leche Entera",
-    categoria: "Productos Lacteos",
+    categoria: "Productos Lácteos",
     precio: 1200,
     unidad: "litro",
     stock: 90,
@@ -111,7 +111,7 @@ const productos = [
   }
 ];
 
-const categorias = ["Todas", "Frutas Frescas", "Verduras Organicas", "Productos Organicos", "Productos Lacteos"];
+const categorias = ["Todas", "Frutas Frescas", "Verduras Orgánicas", "Productos Orgánicos", "Productos Lácteos"];
 
 // Tiendas fisicas de HuertoHogar (para la vista Nosotros / mapa)
 const tiendas = [
