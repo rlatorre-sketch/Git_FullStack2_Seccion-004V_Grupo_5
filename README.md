@@ -1,39 +1,16 @@
-# Git_FullStack2_Seccion-004V_Grupo_5
+# React + Vite
 
-Proyecto HuertoHogar - Prueba Práctica 1 (DSY1104).
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Sitio de tienda online 100% frontend (HTML + Bootstrap 5 + CSS + JavaScript). No hay backend,
-base de datos ni pagos reales en esta entrega: los productos son datos estáticos y los
-usuarios/reseñas/descuentos se simulan con `localStorage` del navegador.
+Currently, two official plugins are available:
 
-## Cómo verlo
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Basta con abrir `index.html` en el navegador. También se puede levantar un servidor local (por
-ejemplo con la extensión Live Server de VS Code, o `npx http-server`) para navegar entre las
-vistas sin problemas de rutas.
+## React Compiler
 
-## Vistas de la tienda
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- `index.html` - Home
-- `productos.html` / `producto-detalle.html` - Catálogo y detalle de producto
-- `registro.html` / `login.html` - Registro e inicio de sesión
-- `nosotros.html` - Quiénes somos + mapa de tiendas
-- `blog.html` / `blog-detalle.html` - Blog de contenido educativo
-- `resenas.html` - Reseñas de productos
-- `contacto.html` - Formulario de contacto
+## Expanding the ESLint configuration
 
-## Panel administrador (`admin/`)
-
-- `admin/index.html` - Inicio con resumen
-- `admin/productos.html` + `admin/producto-form.html` - Productos
-- `admin/usuarios.html` + `admin/usuario-form.html` - Usuarios
-- `admin/ventas.html` - Ventas (listado de ejemplo)
-- `admin/descuentos.html` - Descuentos
-- `admin/resenas.html` - Moderación de reseñas
-
-## Estructura de JS
-
-- `js/data.js` - Datos estáticos (productos, tiendas, blog) y funciones para pintarlos en pantalla
-- `js/storage.js` - Manejo de usuarios/sesión/reseñas/descuentos en `localStorage`
-- `js/admin.js` - Tablas y acciones del panel administrador
-- `js/app.js` - Validaciones de todos los formularios del sitio
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
