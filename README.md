@@ -1,16 +1,34 @@
-# React + Vite
+# 🌱 HuertoHogar - Tienda React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto desarrollado para la evaluación final de **Desarrollo Full Stack II** (Sección 004V - Grupo 5) Es una carcasa funcional de una tienda en línea enfocada en la venta de insumos y productos para huertos caseros.
 
-Currently, two official plugins are available:
+## 👥 Equipo de Desarrollo (Grupo 5)
+- Hans Pinilla
+- Rodrigo Latorre
+- Joaquin Abarca
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tecnologías Utilizadas
+- **Vite + React:** Motor y biblioteca principal del proyecto.
+- **React Bootstrap:** Componentes visuales y sistema de grillas responsivo.
+- **React Router DOM:** Enrutamiento dinámico y navegación sin recarga de página (`useParams`, `Outlet`).
+- **Vitest:** Entorno de ejecución para pruebas unitarias.
 
-## React Compiler
+## ⚙️ Características Principales
+- **Persistencia de Datos:** Uso de `localStorage` para almacenar productos y usuarios registrados. Uso de `sessionStorage` para mantener activa la sesión del usuario.
+- **Vistas Públicas:** Catálogo de productos, detalle individual dinámico, formulario de registro y login.
+- **Administración Privada:** Panel protegido para listar, agregar (mediante URL de imágenes) y eliminar productos.
+- **Validaciones:** Control de stock, validación de formularios y restricción de acceso exclusivo con correo institucional (`@duocuc.cl`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🧪 Pruebas Unitarias (Vitest)
+El proyecto cuenta con 3 pruebas unitarias enfocadas en la lógica de negocio (`src/utils/validaciones.js`), preparadas para ser defendidas por cada integrante:
 
-## Expanding the ESLint configuration
+1. **Incrementar Cantidad:** Valida que al sumar un producto al carrito, este aumente correctamente pero nunca supere el stock máximo disponible.
+2. **Descontar Cantidad:** Valida que al restar un producto, este disminuya correctamente, impidiendo que el cliente baje de 1 unidad o ingrese a números negativos.
+3. **Validación de Correo:** Comprueba que el sistema de Login acepte únicamente correos con el dominio `@duocuc.cl`, rechazando dominios externos como Gmail o Hotmail.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Instrucciones de Instalación y Uso
+
+1. Clonar el repositorio y entrar a la carpeta:
+   ```bash
+   git clone <url-del-repositorio>
+   cd Git_FullStack2_Seccion-004V_Grupo_5
