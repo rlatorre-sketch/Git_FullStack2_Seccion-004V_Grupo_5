@@ -32,3 +32,17 @@ El proyecto cuenta con 3 pruebas unitarias enfocadas en la lógica de negocio (`
    ```bash
    git clone <url-del-repositorio>
    cd Git_FullStack2_Seccion-004V_Grupo_5
+
+   ## 🎓 PASO A PASO PARA PRESENTAR EN DUOC (Consola AWS EC2)
+*Esta sección es exclusiva para el equipo. Sigan estos pasos exactos en la terminal de AWS para presentar el proyecto al profesor:*
+
+**1. Entrar a la carpeta del proyecto en EC2:**
+```bash
+cd Git_FullStack2_Seccion-004V_Grupo_5
+git pull origin main
+Username: rlatorre-sketch
+
+Password: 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
+npm run test
+sudo env "PATH=$PATH" npm run dev -- --host 0.0.0.0 --port 80
+abrir pagina en el navegador con http:// y aca la ip publica
