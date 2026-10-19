@@ -1,26 +1,50 @@
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import NavbarTienda from './components/molecules/NavBarTienda.jsx';
-import Home from './pages/Home';
-import Productos from './pages/Productos'; // Importamos la nueva página
-import Footer from './components/molecules/Footer';
+import { useEffect } from 'react'
+import { Route, Routes } from 'react-router-dom'
+
+import NavbarTienda from './components/NavbarTienda'
+import TiendaView from './views/TiendaView'
+import DetalleProductoView from './views/DetalleProductoView'
+import LoginView from './views/LoginView'
+import RegistroView from './views/RegistroView'
+
+import AdminLayout from './views/admin/AdminLayout'
+import AdminProductosView from './views/admin/AdminProductosView'
+import AdminAgregarProductoView from './views/admin/AdminAgregarProductoView'
+
+import { productosIniciales } from './data/productosIniciales'
 
 function App() {
-  return (
-    <div className="d-flex flex-column" style={{ backgroundColor: '#F7F7F7', minHeight: '100vh' }}>
-      <NavbarTienda />
-      
-      {/* Esta etiqueta hace que el contenido central empuje al footer hacia abajo */}
-      <div className="flex-grow-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/productos" element={<Productos />} />
-        </Routes>
-      </div>
+  useEffect(() => {
+    const productosGuardados = localStorage.getItem('productos')
 
-      <Footer />
-    </div>
-  );
+    if (!productosGuardados) {
+      localStorage.setItem(
+        'productos',
+        JSON.stringify(productosIniciales)
+      )
+    }
+  }, [])
+
+  return (
+    <>
+      <NavbarTienda />
+
+      <Routes>
+        <Route path="/" element={<TiendaView />} />
+        <Route path="/producto/:id" element={<DetalleProductoView />} />
+        <Route path="/login" element={<LoginView />} />
+        <Route path="/registro" element={<RegistroView />} />
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="productos" element={<AdminProductosView />} />
+          <Route
+            path="productos/nuevo"
+            element={<AdminAgregarProductoView />}
+          />
+        </Route>
+      </Routes>
+    </>
+  )
 }
 
-export default App;
+export default App
