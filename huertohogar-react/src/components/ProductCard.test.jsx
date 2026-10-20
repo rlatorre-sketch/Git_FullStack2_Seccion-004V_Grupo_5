@@ -23,6 +23,7 @@ describe('ProductCard', () => {
     expect(screen.getByRole('link', { name: 'Ver detalle' })).toHaveAttribute('href', '/producto/FR001')
   })
 
+  // Prueba unitaria hecha por joaquin abarca
   test('cada tarjeta tiene su propio contador', async () => {
     const user = userEvent.setup()
     renderizar(manzanas)
