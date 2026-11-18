@@ -1,5 +1,12 @@
 package cl.duoc.huertohogar.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import cl.duoc.huertohogar.entity.Carrito;
 import cl.duoc.huertohogar.entity.DetallePedido;
 import cl.duoc.huertohogar.entity.EstadoCarrito;
@@ -15,11 +22,6 @@ import cl.duoc.huertohogar.repository.CarritoRepository;
 import cl.duoc.huertohogar.repository.PedidoRepository;
 import cl.duoc.huertohogar.repository.ProductoRepository;
 import cl.duoc.huertohogar.security.CurrentUser;
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class PedidoService {
@@ -93,13 +95,29 @@ public class PedidoService {
     }
 
     /** Solo el administrador cambia el estado (el controlador lo exige con @PreAuthorize). */
+    // -- *NUEVOO!!!! Si el pedido pasa a CANCELADO, devuelve el stock de los productos a la bodega.
     @Transactional
     public PedidoModel actualizarEstado(Long id, PedidoModel model) {
         Pedido pedido = buscar(id);
         if (model.estado() == null || model.estado().isBlank()) {
             throw new BadRequestException("Debes indicar el estado del pedido");
         }
-        pedido.setEstado(EstadoPedido.parse(model.estado()));
+        
+        EstadoPedido nuevoEstado = EstadoPedido.parse(model.estado());
+        EstadoPedido estadoActual = pedido.getEstado();
+
+        // Regla de negocio: Si el pedido pasa a CANCELADO y antes no lo estaba, devolvemos el stock
+        if (nuevoEstado == EstadoPedido.CANCELADO && estadoActual != EstadoPedido.CANCELADO) {
+            for (DetallePedido detalle : pedido.getDetalles()) {
+                Producto producto = productos.findById(detalle.getProductoId()).orElse(null);
+                if (producto != null) {
+                    producto.setStock(producto.getStock() + detalle.getCantidad());
+                    productos.save(producto);
+                }
+            }
+        }
+
+        pedido.setEstado(nuevoEstado);
         return toModel(pedidos.save(pedido));
     }
 
